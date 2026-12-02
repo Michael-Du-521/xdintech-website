@@ -1,0 +1,15 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "xdintech-public-knowledge",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-03",
+  "workers_dev": false,
+  "preview_urls": false,
+  "vars": {
+    "MCP_PUBLIC_HOST": "mcp.xdintech.cn",
+    "MCP_ALLOWED_ORIGINS": "https://www.xdintech.cn,https://mcp.xdintech.cn"
+  },
+  "routes": [
+    { "pattern": "mcp.xdintech.cn", "custom_domain": true }
+  ]
+}

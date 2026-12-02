@@ -1,0 +1,25 @@
+{
+  "name": "xdintech-website",
+  "version": "0.1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "build": "node scripts/build-content.mjs",
+    "check": "node scripts/build-content.mjs --check && node --test tests/*.test.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "dev": "node scripts/dev.mjs",
+    "mcp:build": "wrangler deploy --dry-run --config services/mcp/wrangler.jsonc --outdir dist/mcp",
+    "mcp:deploy": "wrangler deploy --config services/mcp/wrangler.jsonc"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
