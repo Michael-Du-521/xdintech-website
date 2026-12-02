@@ -20,12 +20,11 @@
     <div class="site-bar wrap">
       <a class="site-brand" href="index.html" data-route="/" aria-label="晓渡智科首页"><img src="assets/brand-black.svg" width="1637" height="388" alt="晓渡智科 XDINTECH"></a>
       <nav class="site-nav" aria-label="主导航">
-        <a href="index.html" data-route="/" aria-current="page">公司</a>
-        <a href="solutions/eldercare/index.html" data-route="/solutions/eldercare/">AI+康养</a>
-        <a href="products/index.html" data-route="/products/">产品</a>
-        <a href="#about">关于我们</a>
+        <a href="index.html" data-route="/" aria-current="page">公司业务</a>
+        <a href="solutions/index.html" data-route="/solutions/">行业解决方案FDE</a>
+        <a href="#about" data-route="/#about">关于我们</a>
       </nav>
-      <a class="site-cta" href="#contact">联系合作</a>
+      <a class="site-cta" href="#contact" data-route="/#contact">联系合作</a>
     </div>
   </header>
   <main id="main">
@@ -36,7 +35,7 @@
           <h1 id="home-title">把 AI 带进<br>真实业务。</h1>
           <p>从 AI 教育和业务咨询出发，和客户一起理清需求、验证方案，再与伙伴把合适的技术部署到现场。</p>
           <div class="action-row">
-            <a class="button" href="solutions/eldercare/index.html" data-route="/solutions/eldercare/">了解 AI+康养</a>
+            <a class="button" href="solutions/index.html" data-route="/solutions/">了解行业解决方案</a>
             <a class="button button-ghost" href="#business">探索业务方向</a>
           </div>
         </div>
@@ -68,18 +67,34 @@
       </div>
     </section>
 
-    <section class="spotlight" aria-labelledby="spotlight-title">
-      <div class="spotlight-info">
-        <p class="eyebrow">首个行业专题</p>
-        <h2 id="spotlight-title">AI+康养</h2>
-        <p>为家庭、社区与机构梳理养老准备、健康生活和日常照料的协作方式。</p>
-        <ul><li>家庭养老规划</li><li>主动健康与社会参与</li><li>家庭与机构的照料协作</li></ul>
-        <a class="button button-dark" href="solutions/eldercare/index.html" data-route="/solutions/eldercare/">进入 AI+康养专题</a>
+    <section class="industry-band" aria-labelledby="industries-title">
+      <div class="wrap site-section">
+        <div class="section-label">
+          <div><p class="eyebrow">行业解决方案FDE</p><h2 id="industries-title">从场景出发。</h2></div>
+          <a class="text-action" href="solutions/index.html" data-route="/solutions/">查看行业解决方案</a>
+        </div>
+        <div class="industry-grid">
+          <article class="industry-card">
+            <figure class="industry-media">
+              <img src="assets/eldercare-cover.webp" width="1536" height="1024" loading="lazy" alt="长者和青年在庭院里交谈">
+              <figcaption>跨代际交流 · 场景示意</figcaption>
+            </figure>
+            <div class="industry-copy">
+              <p class="eyebrow">家庭 · 社区 · 机构</p><h3>AI+康养</h3>
+              <p>为家庭、社区与机构梳理养老准备、健康生活和日常照料的协作方式。</p>
+              <a class="text-action" href="solutions/eldercare/index.html" data-route="/solutions/eldercare/">进入 AI+康养专题 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="industry-card">
+            <div class="industry-media education-art" aria-hidden="true"><span>AI</span><p>理解工具。<br>一起实践。</p></div>
+            <div class="industry-copy">
+              <p class="eyebrow">个人 · 学校 · 组织</p><h3>AI+教育</h3>
+              <p>从 AI 科普、课程与共学出发，把工具应用带进学习、教学与日常工作。</p>
+              <a class="text-action" href="solutions/education/index.html" data-route="/solutions/education/">进入 AI+教育专题 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
       </div>
-      <figure class="spotlight-media">
-        <img src="assets/eldercare-cover.webp" width="1536" height="1024" loading="lazy" alt="长者和青年在庭院里交谈">
-        <figcaption>跨代际交流 · 场景示意</figcaption>
-      </figure>
     </section>
 
     <section class="site-section wrap" aria-labelledby="product-teaser-title">
@@ -120,7 +135,7 @@
     <section class="wrap site-section" id="contact" aria-labelledby="contact-title">
       <div class="contact-banner">
         <div><h2 id="contact-title">从一次需求沟通开始。</h2>
-          <p>企业 AI 培训、行业方案咨询或康养试点合作，可通过商务邮箱联系。请简要说明机构、场景及希望验证的目标。</p>
+          <p>企业 AI 培训、AI+教育、行业方案咨询或康养试点合作，可通过商务邮箱联系。请简要说明机构、场景及希望验证的目标。</p>
         </div>
         <a class="button" href="mailto:dumingrui@xdintech.cn">dumingrui@xdintech.cn</a>
       </div>
@@ -132,7 +147,9 @@
       <div class="site-footer-grid">
         <a href="index.html" data-route="/" class="footer-brand"><img src="assets/brand-black.svg" width="1637" height="388" alt="晓渡智科 XDINTECH"></a>
         <nav class="footer-links" aria-label="页脚导航">
+          <a href="solutions/index.html" data-route="/solutions/">行业解决方案FDE</a>
           <a href="solutions/eldercare/index.html" data-route="/solutions/eldercare/">AI+康养</a>
+          <a href="solutions/education/index.html" data-route="/solutions/education/">AI+教育</a>
           <a href="products/index.html" data-route="/products/">产品总览</a>
           <a href="about/dumingrui/index.html" data-route="/about/dumingrui/">创始人个人站</a>
         </nav>
