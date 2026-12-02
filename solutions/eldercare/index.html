@@ -217,7 +217,16 @@ details[open] summary::after { content: "−"; }
 .deck-slide[data-key="ageless"] { background: #111; color: #fff; border-color: #111; }
 .deck-slide .closing-inner { width: 100%; background: #0b0b0b; border-radius: 20px; padding: clamp(24px, 4.7vw, 80px); }
 .deck-slide .closing-inner h2 { font-size: clamp(40px, 7vw, 99px); }
-.deck-slide .product-choice { cursor: default; }
+.deck-slide .product-choice, .deck-slide .task-product { cursor: default; }
+.deck-slide .task-item { grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); gap: 32px; padding-block: 0; border-bottom: 0; }
+.deck-slide .task-item p { font-size: clamp(17px,1.5vw,22px); }
+.deck-slide .task-product { min-height: 84px; padding: 14px; }
+.deck-slide .task-product strong { font-size: clamp(17px,1.7vw,24px); }
+.deck-slide .task-product-description { font-size: clamp(14px,1.2vw,18px); }
+.deck-slide .task-product:hover { border-color: var(--line); background: transparent; }
+.deck-slide .deck-product-card { display: grid; grid-template-columns: minmax(0,1fr) clamp(76px,7vw,110px); gap: 10px; }
+.deck-product-card > span { min-width: 0; }
+.deck-product-card .brand-value { display: block; margin-top: 6px; }
 .deck-slide .network-body { height: clamp(210px, 28vh, 368px); }
 .deck-slide .models-grid svg { width: min(432px, 100%); max-height: 48vh; min-height: 150px; }
 .button-dark { background: #111; color: white; border-color: #111; }
@@ -395,6 +404,7 @@ body { font-size: 17px; }
   .task-heading { gap: 11px; align-items: start; }
   .task-nav { grid-template-columns: 1fr; gap: 5px; }
   .task-item { grid-template-columns: 1fr; }
+  .deck-slide .task-item { grid-template-columns: 1fr; gap: 20px; }
   .case-policy dl { grid-template-columns: 1fr; gap: 13px; }
 }
 @media (max-width: 435px) {
@@ -451,7 +461,7 @@ body { font-size: 17px; }
         <a href="#task-care">家庭与机构的照料协作</a>
       </nav>
       <div class="task-ledger">
-        <article class="task-item" id="task-family" aria-labelledby="task-family-title">
+        <article class="task-item" id="task-family" data-copy="task-family" aria-labelledby="task-family-title">
           <div><h3 id="task-family-title">家庭养老规划</h3><p>退休前理清收入、支出、现有保障和长期照料支出。把养老资金缺口与家庭风险放到一张清单上，找出需要讨论的决策和下一步行动。</p></div>
           <div class="task-products">
             <a class="task-product" href="../../products/guangsha/index.html" data-route="/products/guangsha/">
@@ -460,7 +470,7 @@ body { font-size: 17px; }
             </a>
           </div>
         </article>
-        <article class="task-item" id="task-health" aria-labelledby="task-health-title">
+        <article class="task-item" id="task-health" data-copy="task-health" aria-labelledby="task-health-title">
           <div><h3 id="task-health-title">主动健康与社会参与</h3><p>把健康习惯、交友与文化活动安排进日常。整理健康记录和需要进一步咨询的问题，在社区寻找同好、跨代际交流或音乐活动。</p></div>
           <div class="task-products">
             <a class="task-product" href="../../products/shengsheng/index.html" data-route="/products/shengsheng/">
@@ -477,7 +487,7 @@ body { font-size: 17px; }
             </a>
           </div>
         </article>
-        <article class="task-item" id="task-care" aria-labelledby="task-care-title">
+        <article class="task-item" id="task-care" data-copy="task-care" aria-labelledby="task-care-title">
           <div><h3 id="task-care-title">家庭与机构的照料协作</h3><p>先明确家属、社区和机构各自负责的日常任务与异常响应，再评估生活辅助和具身设备的适用范围。真人陪伴、互助与专业照护对接可根据需求协同安排。</p></div>
           <div class="task-products">
             <a class="task-product" href="../../products/chenghuan/index.html" data-route="/products/chenghuan/">
@@ -778,6 +788,9 @@ body { font-size: 17px; }
   <script>(() => {
 const slides = [
   { key: "cover" },
+  { key: "task-family", title: "家庭养老规划" },
+  { key: "task-health", title: "主动健康与社会参与" },
+  { key: "task-care", title: "家庭与机构的照料协作" },
   { key: "ecosystem", title: "三大战略支柱，五个产品品牌" },
   { key: "models", title: "五维康养与身心灵健康" },
   { key: "ageless" },
@@ -802,22 +815,37 @@ function showSlide(index) {
   position = Math.max(0, Math.min(slides.length - 1, index));
   const { key, title } = slides[position];
   const content = document.querySelector('[data-copy="' + key + '"]').cloneNode(true);
-  content.querySelectorAll("[id], [aria-labelledby]").forEach((element) => {
+  content.removeAttribute("data-copy");
+  [content, ...content.querySelectorAll("[id], [aria-labelledby]")].forEach((element) => {
     element.removeAttribute("id");
     element.removeAttribute("aria-labelledby");
   });
 
   for (const link of content.querySelectorAll("a")) {
-    if (!link.matches(".product-choice")) {
+    if (!link.matches(".product-choice, .task-product")) {
       link.remove();
       continue;
     }
     const product = document.createElement("div");
-    product.className = "product-choice";
-    if (link.dataset.productLink === "wangnian") product.classList.add("chosen");
+    product.className = link.className;
+    product.dataset.product = link.dataset.productLink || link.dataset.route.split("/").filter(Boolean).pop();
     product.append(...link.childNodes);
+    if (link.matches(".product-choice")) {
+      const logo = document.querySelector('.task-product[data-route="' + link.dataset.route + '"] .task-product-logo');
+      if (logo) {
+        const value = product.querySelector(".brand-value");
+        if (value) product.firstElementChild.append(value);
+        product.classList.add("deck-product-card");
+        product.append(logo.cloneNode(true));
+      }
+    }
     link.replaceWith(product);
   }
+  if (key.startsWith("task-")) content.querySelector("h3").remove();
+  content.querySelectorAll("img").forEach((image) => {
+    image.loading = "eager";
+    image.decoding = "async";
+  });
 
   const slide = document.createElement("section");
   slide.className = "deck-slide";
@@ -833,6 +861,9 @@ function showSlide(index) {
   count.textContent = (position + 1) + " / " + slides.length;
   previous.disabled = position === 0;
   next.disabled = position === slides.length - 1;
+  if (deck.open && (!deck.contains(document.activeElement) || document.activeElement.matches(":disabled"))) {
+    deckBody.focus({ preventScroll: true });
+  }
 }
 
 function openPresentation() {
