@@ -62,8 +62,7 @@ function shell({ title, description, route, content, type = 'website', extra = '
   <link rel="stylesheet" href="${asset('insights.css', route)}">
   <script defer src="${asset('site.js', route)}"></script>
   <script defer src="${asset('insights.js', route)}"></script>
-  ${extra}
-</head>
+${extra ? `  ${extra}\n` : ''}</head>
 <body>
   <a class="site-skip" href="#main">跳到正文</a>
   ${header(route)}
