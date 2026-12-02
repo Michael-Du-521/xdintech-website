@@ -26,7 +26,7 @@ button { font: inherit; }
 .site-bar { min-height: 77px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 22px; }
 .site-brand { display: inline-flex; align-items: center; width: 144px; max-width: 100%; min-height: 44px; }
 .site-brand img { width: 100%; }
-.site-nav { display: flex; align-items: center; justify-content: center; gap: clamp(16px, 3vw, 44px); }
+.site-nav { display: flex; align-items: center; justify-content: center; gap: clamp(12px, 1.7vw, 26px); min-width: 0; }
 .site-nav a { min-height: 44px; display: inline-flex; align-items: center; color: #474747; white-space: nowrap; font-size: 15px; font-weight: 650; }
 .site-nav a:hover, .site-nav a[aria-current="page"], .site-nav a.is-section { color: #111; }
 .site-nav a[aria-current="page"], .site-nav a.is-section { text-decoration: underline; text-underline-offset: .42em; text-decoration-thickness: 1px; }
@@ -184,7 +184,7 @@ button { font: inherit; }
   .service { padding: 17px; }
   .product-strip { grid-template-columns: repeat(3,minmax(0,1fr)); }
   .product-strip .mini-product { padding: 19px; }
-  .site-nav { gap: 18px; }
+  .site-nav { gap: 12px; }
   .delivery-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 690px) {
@@ -193,7 +193,7 @@ button { font: inherit; }
   .site-bar { grid-template-columns: 1fr 1fr; gap: 0 7px; padding-block: 4px; }
   .site-brand { width: 122px; }
   .site-cta { grid-column: 2; grid-row: 1; font-size: 14px; padding-inline: 11px; }
-  .site-nav { grid-column: 1 / -1; justify-content: space-between; gap: 6px; }
+  .site-nav { grid-column: 1 / -1; justify-content: space-between; gap: 6px; max-width: 100%; overflow-x: auto; }
   .site-nav a { font-size: 13px; }
   .section-label, .about-panel { grid-template-columns: 1fr; gap: 10px; margin-bottom: 15px; }
   .section-label .text-action { justify-self: start; }

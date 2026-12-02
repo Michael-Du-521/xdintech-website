@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCP · 让 AI 助手连接晓渡智科 · 晓渡智科 XDINTECH</title>
+  <meta name="description" content="通过 MCP 查询晓渡智科官网、产品与博客的公开资料。了解只读工具、接入配置、本地测试方式和生产服务准备状态。">
+  <link rel="canonical" href="https://www.xdintech.cn/mcp/">
+  <meta property="og:title" content="MCP · 让 AI 助手连接晓渡智科 · 晓渡智科 XDINTECH">
+  <meta property="og:description" content="通过 MCP 查询晓渡智科官网、产品与博客的公开资料。了解只读工具、接入配置、本地测试方式和生产服务准备状态。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.xdintech.cn/mcp/">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="icon" href="../assets/brand-mark-black.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="晓渡智科博客" href="../blog/feed.xml">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/insights.css">
+  <script defer src="../assets/site.js"></script>
+  <script defer src="../assets/insights.js"></script>
+</head>
+<body>
+  <a class="site-skip" href="#main">跳到正文</a>
+  <header class="site-header" id="top">
+    <div class="site-bar wrap">
+      <a class="site-brand" href="../index.html" data-route="/" aria-label="晓渡智科首页"><img src="../assets/brand-black.svg" width="1637" height="388" alt="晓渡智科 XDINTECH"></a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="../index.html" data-route="/">公司业务</a>
+        <a href="../solutions/index.html" data-route="/solutions/">行业解决方案FDE</a>
+        <a href="../index.html#about" data-route="/#about">关于我们</a>
+        <a href="../blog/index.html" data-route="/blog/">博客</a>
+        <a href="index.html" data-route="/mcp/" aria-current="page">MCP</a>
+      </nav>
+      <a href="../index.html#contact" data-route="/#contact" class="site-cta">联系合作</a>
+    </div>
+  </header>
+  <main id="main">
+  <section class="wrap insight-hero mcp-hero" aria-labelledby="mcp-title">
+    <div><p class="eyebrow insight-kicker">XDINTECH · MCP</p><h1 id="mcp-title">让 AI 助手，<br>读懂晓渡智科。</h1><p class="lead">把官网、产品与博客的公开资料，连接到你熟悉的 AI 助手。找到信息，也找到来源。</p><div class="action-row"><a class="button button-dark" href="#connect">查看接入方式</a><a href="../blog/index.html" data-route="/blog/" class="button">浏览企业博客</a></div></div>
+    <aside class="connection-panel" aria-labelledby="endpoint-title"><div class="connection-title"><span class="eyebrow">FOR AGENTS / STREAMABLE HTTP</span><img src="../assets/brand-mark-white.svg" alt="" aria-hidden="true"></div><h2 id="endpoint-title">一个公开知识入口。</h2><p>正式接入地址</p><code id="mcp-endpoint">https://mcp.xdintech.cn/mcp</code><button class="copy-button" type="button" data-copy="mcp-endpoint" aria-describedby="endpoint-feedback">复制地址</button><span class="copy-feedback" id="endpoint-feedback" role="status" aria-live="polite"></span><p class="endpoint-state"><strong>MVP · 接入准备中</strong><br>生产服务需完成部署与域名绑定。当前可下载仓库，在本地连接测试。</p></aside>
+  </section>
+  <section class="wrap mcp-section" aria-labelledby="capabilities-title"><p class="eyebrow">公开资料 · 只读访问 · 保留来源</p><h2 id="capabilities-title">为一个好问题，找到依据。</h2><div class="capability-grid">
+    <article class="capability"><span class="tool-name">search_knowledge</span><h3>搜索公开资料</h3><p>查找业务方向、产品介绍与博客内容，返回相关摘要、资料 ID 和来源链接。</p></article>
+    <article class="capability"><span class="tool-name">read_document</span><h3>阅读全文</h3><p>根据资料 ID 获取正文与来源，进一步理解上下文和产品的适用范围。</p></article>
+    <article class="capability"><span class="tool-name">list_documents</span><h3>浏览资料目录</h3><p>按官网、产品、行业方案和博客分类，了解当前可以查阅的公开内容。</p></article>
+  </div></section>
+  <section class="wrap mcp-section" id="connect" aria-labelledby="connect-title"><p class="eyebrow">FOR HUMANS</p><h2 id="connect-title">在熟悉的客户端里连接。</h2><p>使用支持远程 MCP 与 Streamable HTTP 的客户端。公开资料只读版本无需账户授权。</p>
+  <div class="connect-layout"><ol class="connect-steps"><li><strong>添加一个远程 MCP 服务</strong><p>在客户端的工具或 MCP 设置中，新增 URL 类型的服务，命名为 XDINTECH。</p></li><li><strong>填入服务地址</strong><p>正式域名就绪后使用生产地址；提前体验可选择本地测试配置。</p></li><li><strong>从一个具体问题开始</strong><p>例如：「晓渡智科有哪些康养产品？请附上官网来源。」</p></li></ol>
+  <div><div class="code-card"><div class="code-toolbar"><label>连接配置 <select data-mcp-environment aria-label="选择连接环境"><option value="production">生产地址（待启用）</option><option value="local">本地测试</option></select></label><button class="copy-button" type="button" data-copy="mcp-config" aria-describedby="config-feedback">复制配置</button></div><pre><code id="mcp-config" data-mcp-config>{
+  &quot;mcpServers&quot;: {
+    &quot;xdintech&quot;: {
+      &quot;url&quot;: &quot;https://mcp.xdintech.cn/mcp&quot;
+    }
+  }
+}</code></pre><p class="config-note" data-config-note>正式地址规划；域名绑定和生产验收完成后可用。配置格式以客户端要求为准。</p></div><span class="copy-feedback" id="config-feedback" role="status" aria-live="polite"></span></div></div>
+  </section>
+  <section class="wrap mcp-section mcp-faq" aria-labelledby="faq-title"><div><p class="eyebrow">使用之前</p><h2 id="faq-title">你可能关心的问题。</h2></div><div>
+    <details open><summary>这里能查询哪些资料？</summary><p>官网的公司业务、公开产品与行业方案，以及企业博客。返回结果带有来源和资料快照日期，内容随仓库重新生成并部署后更新。</p></details>
+    <details><summary>会读取我的客户资料吗？</summary><p>这个 MVP 只读取官网公开资料快照，没有客户账户、私人档案或业务数据的连接，也没有修改数据的工具。</p></details>
+    <details><summary>为什么浏览器打开接口没有网页？</summary><p>MCP 地址由客户端通过协议调用。人工阅读请使用本页，或前往<a href="../blog/index.html" data-route="/blog/">企业博客</a>。服务部署后，接口对浏览器 GET 请求返回方法说明。</p></details>
+    <details><summary>如何提前测试或参与集成？</summary><p>仓库提供本地运行、协议测试和独立服务部署说明。可查看 <a href="https://github.com/Michael-Du-521/xdintech-website" target="_blank" rel="noopener">GitHub 仓库</a>，或通过 <a href="mailto:dumingrui@xdintech.cn">dumingrui@xdintech.cn</a> 沟通具体场景。</p></details>
+  </div></section>
+  <aside class="wrap insight-banner"><div><h2>把公开知识，带进你的工作流。</h2><p>从一个具体的问题开始，探索企业资料与 AI 助手的连接方式。</p></div><a href="../index.html#contact" data-route="/#contact" class="button button-dark">联系合作</a></aside>
+</main>
+  <footer class="site-footer"><div class="wrap">
+    <div class="site-footer-grid">
+      <a class="footer-brand" href="../index.html" data-route="/"><img src="../assets/brand-black.svg" width="1637" height="388" alt="晓渡智科 XDINTECH"></a>
+      <nav class="footer-links" aria-label="页脚导航">
+        <a href="../solutions/index.html" data-route="/solutions/">行业解决方案FDE</a>
+        <a href="../products/index.html" data-route="/products/">产品总览</a>
+        <a href="../blog/index.html" data-route="/blog/">博客</a>
+        <a href="index.html" data-route="/mcp/">MCP</a>
+        <a href="../about/dumingrui/index.html" data-route="/about/dumingrui/">创始人个人站</a>
+      </nav>
+    </div>
+    <p>苏州工业园区晓渡智能科技有限责任公司</p>
+  </div></footer>
+</body>
+</html>
