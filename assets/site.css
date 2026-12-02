@@ -99,6 +99,14 @@ button { font: inherit; }
 .contact-banner h2 { font-size: clamp(28px, 3.9vw, 52px); letter-spacing: -.045em; }
 .contact-banner p { max-width: 42ch; margin-top: 9px; color: #c9c9c9; font-size: 16px; }
 .contact-banner .button { flex: none; }
+.contact-methods { display: grid; justify-items: center; gap: 18px; flex: 0 0 auto; width: 220px; max-width: 100%; }
+.contact-methods > .button { width: 100%; }
+.contact-wechat { width: 220px; max-width: 100%; padding: 20px; border-radius: 14px; background: #fff; color: var(--ink); }
+.contact-wechat > a { display: block; }
+.contact-wechat img { width: 180px; height: auto; }
+.contact-wechat figcaption { margin-top: 20px; text-align: center; font-size: 14px; line-height: 1.55; }
+.contact-wechat figcaption strong, .contact-wechat figcaption span { display: block; }
+.contact-wechat figcaption span { margin-top: 2px; color: var(--muted); font-size: 12px; }
 
 .site-footer { border-top: 1px solid var(--line); background: var(--paper); }
 .site-footer .wrap { padding-block: 25px 31px; }
