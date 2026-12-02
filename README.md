@@ -31,7 +31,7 @@ MCP 说明页可以切换到「本地测试」并复制通用 JSON 配置。客�
 
 博客正文在 `content/articles.json` 中维护。修改后运行 `pnpm build`，提交源内容和生成结果。生成步骤会更新博客目录、文章 HTML、RSS、站点地图及 `services/mcp/knowledge.json`。博客无需 JavaScript 也能阅读全部文章；筛选、搜索和复制由浏览器脚本提供。
 
-现有公司、产品、方案页面继续直接编辑 HTML；构建程序只补齐导航入口，并从各页 `<main>` 提取公开正文。它不会抓取远程网址、私人资料或客户端数据。MCP 使用编译时快照，修改内容后须重新构建并部署 MCP 服务，才会进入 Agent 的检索结果。
+现有公司、产品、方案页面继续直接编辑 HTML；构建程序补齐导航入口、维护首页「知识与连接」模块，并从各页 `<main>` 提取公开正文。它不会抓取远程网址、私人资料或客户端数据。MCP 使用编译时快照，修改内容后须重新构建并部署 MCP 服务，才会进入 Agent 的检索结果。当前快照日期由 `scripts/build-content.mjs` 的 `date` 常量维护；更新公开资料时，同步设置为本次内容确认日期，再重新构建。
 
 首批 3 篇文章为 MVP 编辑稿，随此分支提供内容审阅。新增文章用稳定的小写英文 slug；由构建程序生成唯一 canonical、分享地址、结构化数据和 RSS。
 
@@ -54,4 +54,4 @@ pnpm mcp:build
 
 前者检查生成内容与协议测试；后者仅打包验证，不发布。GitHub Actions 在 PR 和 main 更新时执行同样检查。
 
-完整的网页发布、独立 MCP 服务部署、域名绑定及验收步骤见 [部署说明](docs/deployment.md)。视觉约束见 [DESIGN.md](DESIGN.md)，检查范围见 [TESTING.md](TESTING.md)。
+完整的网页发布、独立 MCP 服务部署、域名绑定及验收步骤见 [部署说明](docs/deployment.md)。视觉约束见 [DESIGN.md](DESIGN.md)，检查范围见 [TESTING.md](TESTING.md)，本次结果见 [MVP 验证记录](docs/mvp-verification.md)。
