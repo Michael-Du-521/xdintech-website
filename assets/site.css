@@ -70,7 +70,7 @@ button { font: inherit; }
 .spotlight-info ul { list-style: none; padding: 0; margin: 16px 0 17px; }
 .spotlight-info li { padding: 6px 0; border-bottom: 1px solid #dcdcdc; font-size: 16px; }
 .spotlight-media { position: relative; min-height: 410px; background: #242424; }
-.spotlight-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 68% 46%; filter: grayscale(1); }
+.spotlight-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 68% 46%; }
 .spotlight-media figcaption { position: absolute; right: 20px; bottom: 17px; border-radius: 7px; background: #131313; color: #fff; padding: 3px 8px; font-size: 12px; }
 
 .product-strip { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 10px; }
@@ -92,7 +92,7 @@ button { font: inherit; }
 .company-facts > div { display: grid; grid-template-columns: 6em 1fr; gap: 12px; border-top: 1px solid #dedede; padding-top: 8px; }
 .company-facts dt { color: var(--muted); }
 .founder-panel { display: grid; grid-template-columns: 87px minmax(0,1fr); gap: 17px; align-items: center; padding: 19px; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
-.founder-panel img { height: 105px; width: 87px; border-radius: 8px; object-fit: cover; object-position: center 27%; filter: grayscale(1); }
+.founder-panel img { height: 105px; width: 87px; border-radius: 8px; object-fit: cover; object-position: center 27%; }
 .founder-panel strong, .founder-panel span { display: block; }
 .founder-panel span { color: var(--muted); font-size: 14px; }
 .contact-banner { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: clamp(25px, 4.8vw, 61px); background: #101010; color: white; border-radius: 20px; }
@@ -139,7 +139,7 @@ button { font: inherit; }
 .industry-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .industry-card { min-width: 0; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: #fff; }
 .industry-media { position: relative; height: 235px; background: #242424; }
-.industry-media img { width: 100%; height: 100%; object-fit: cover; object-position: 68% 46%; filter: grayscale(1); }
+.industry-media img { width: 100%; height: 100%; object-fit: cover; object-position: 68% 46%; }
 .industry-media figcaption { position: absolute; right: 15px; bottom: 13px; padding: 3px 8px; border-radius: 6px; background: #131313; color: #fff; font-size: 12px; }
 .industry-copy { flex: 1; display: flex; flex-direction: column; align-items: start; padding: clamp(22px, 3vw, 36px); }
 .industry-copy :is(h2, h3) { font-size: clamp(32px, 4vw, 48px); letter-spacing: -.045em; margin: 10px 0 15px; }
