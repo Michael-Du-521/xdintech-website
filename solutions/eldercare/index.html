@@ -358,10 +358,12 @@ body { font-size: 17px; }
 .task-item h3  { margin-bottom: 8px; font-size: clamp(23px, 2.7vw, 36px); letter-spacing: -.04em; }
 .task-item p { max-width: 54ch; color: var(--muted); }
 .task-products { display: grid; gap: 7px; }
-.task-product { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 13px; align-items: baseline; min-height: 48px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; }
+.task-product { display: grid; grid-template-columns: minmax(0,1fr) clamp(92px,9vw,124px); gap: 14px; align-items: center; min-height: 68px; padding: 12px; border: 1px solid var(--line); border-radius: 9px; }
 .task-product:hover { border-color: #888; background: #f8f8f8; }
-.task-product strong { font-size: 16px; }
-.task-product span { flex: 0 1 auto; color: var(--muted); font-size: 13px; }
+.task-product-copy { min-width: 0; }
+.task-product strong { display: block; color: var(--ink); font-size: 16px; line-height: 1.4; }
+.task-product-description { display: block; margin-top: 3px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.task-product-logo { width: 100%; height: auto; object-fit: contain; }
 .task-directory { display: flex; min-height: 72px; flex-wrap: wrap; gap: 10px 20px; justify-content: space-between; align-items: center; padding: 13px 0 1px; }
 .task-directory p { color: var(--muted); font-size: 15px; }
 #ecosystem { padding-top: clamp(20px, 3vw, 46px); }
@@ -451,15 +453,38 @@ body { font-size: 17px; }
       <div class="task-ledger">
         <article class="task-item" id="task-family" aria-labelledby="task-family-title">
           <div><h3 id="task-family-title">家庭养老规划</h3><p>退休前理清收入、支出、现有保障和长期照料支出。把养老资金缺口与家庭风险放到一张清单上，找出需要讨论的决策和下一步行动。</p></div>
-          <div class="task-products"><a class="task-product" href="../../products/guangsha/index.html" data-route="/products/guangsha/"><strong>晓渡@广厦</strong><span>家庭保障、养老测算与保单管理</span></a></div>
+          <div class="task-products">
+            <a class="task-product" href="../../products/guangsha/index.html" data-route="/products/guangsha/">
+              <span class="task-product-copy"><strong>晓渡@广厦</strong><span class="task-product-description">家庭保障、养老测算与保单管理</span></span>
+              <img class="task-product-logo" src="../../assets/eldercare/guangsha.svg" width="860" height="200" loading="lazy" decoding="async" alt="">
+            </a>
+          </div>
         </article>
         <article class="task-item" id="task-health" aria-labelledby="task-health-title">
           <div><h3 id="task-health-title">主动健康与社会参与</h3><p>把健康习惯、交友与文化活动安排进日常。整理健康记录和需要进一步咨询的问题，在社区寻找同好、跨代际交流或音乐活动。</p></div>
-          <div class="task-products"><a class="task-product" href="../../products/shengsheng/index.html" data-route="/products/shengsheng/"><strong>晓渡@生生</strong><span>健康档案、习惯与趋势管理</span></a><a class="task-product" href="../../products/wangnian/index.html" data-route="/products/wangnian/"><strong>晓渡@忘年</strong><span>跨代际社交与社会支持</span></a><a class="task-product" href="../../products/zhiyin/index.html" data-route="/products/zhiyin/"><strong>晓渡@知音</strong><span>音乐陪伴与文化参与</span></a></div>
+          <div class="task-products">
+            <a class="task-product" href="../../products/shengsheng/index.html" data-route="/products/shengsheng/">
+              <span class="task-product-copy"><strong>晓渡@生生</strong><span class="task-product-description">健康档案、习惯与趋势管理</span></span>
+              <img class="task-product-logo" src="../../assets/eldercare/shengsheng.svg" width="860" height="200" loading="lazy" decoding="async" alt="">
+            </a>
+            <a class="task-product" href="../../products/wangnian/index.html" data-route="/products/wangnian/">
+              <span class="task-product-copy"><strong>晓渡@忘年</strong><span class="task-product-description">跨代际社交与社会支持</span></span>
+              <img class="task-product-logo" src="../../assets/eldercare/wangnian.svg" width="860" height="200" loading="lazy" decoding="async" alt="">
+            </a>
+            <a class="task-product" href="../../products/zhiyin/index.html" data-route="/products/zhiyin/">
+              <span class="task-product-copy"><strong>晓渡@知音</strong><span class="task-product-description">音乐陪伴与文化参与</span></span>
+              <img class="task-product-logo" src="../../assets/eldercare/zhiyin.svg" width="1040" height="238" loading="lazy" decoding="async" alt="">
+            </a>
+          </div>
         </article>
         <article class="task-item" id="task-care" aria-labelledby="task-care-title">
           <div><h3 id="task-care-title">家庭与机构的照料协作</h3><p>先明确家属、社区和机构各自负责的日常任务与异常响应，再评估生活辅助和具身设备的适用范围。真人陪伴、互助与专业照护对接可根据需求协同安排。</p></div>
-          <div class="task-products"><a class="task-product" href="../../products/chenghuan/index.html" data-route="/products/chenghuan/"><strong>晓渡@承欢</strong><span>具身智能与生活照料</span></a><a class="task-product" href="../../products/wangnian/index.html" data-route="/products/wangnian/"><strong>晓渡@忘年 · 真人照护协同</strong><span>忘年归属主动身心灵健康，按需参与照护协作</span></a></div>
+          <div class="task-products">
+            <a class="task-product" href="../../products/chenghuan/index.html" data-route="/products/chenghuan/">
+              <span class="task-product-copy"><strong>晓渡@承欢</strong><span class="task-product-description">具身智能与生活照料</span></span>
+              <img class="task-product-logo" src="../../assets/eldercare/chenghuan.svg" width="860" height="200" loading="lazy" decoding="async" alt="">
+            </a>
+          </div>
         </article>
       </div>
     </section>
