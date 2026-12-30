@@ -1,5 +1,11 @@
 # 官网变更记录
 
+## 2026-12-30 · 多店铺入口
+
+- 将 `shop/index.html` 改为店铺目录，新增 `shop/style.css`，田丽超市迁至 `shop/tianli/index.html`，新增微信小店接入页 `shop/xdintech/index.html`。同步 `CHANGELOG.md`。店铺路径采用 `/shop/{店铺标识}/`，不绑定销售渠道。
+- 320、390、781、1440 px 本地浏览器验证两家店进入与返回，图片加载正常，无横向溢出。
+- 回退时恢复上版 `shop/index.html`，撤销本次新增页面与样式并追加记录。
+
 ## 2026-12-30 · 新增田丽超市筹备页
 
 - 在官网根目录预留 `/shop/`，新增 `shop/index.html` 并更新 `CHANGELOG.md`。使用田丽超市品牌素材，暂不开放下单，首页与导航保持原样。
